@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background-color: #0d1117;
+    color: #e6edf3;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #484f58;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-border bg-background-card p-5;
+  }
+
+  .badge-green {
+    @apply inline-flex items-center gap-1 rounded-full bg-brand-green/10 px-2 py-0.5 text-xs font-medium text-brand-green;
+  }
+
+  .badge-red {
+    @apply inline-flex items-center gap-1 rounded-full bg-accent-red/10 px-2 py-0.5 text-xs font-medium text-accent-red;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      #1a2030 25%,
+      #243040 50%,
+      #1a2030 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-text-secondary transition-colors hover:bg-background-tertiary hover:text-text-primary;
+  }
+
+  .nav-link.active {
+    @apply bg-brand-green/10 text-brand-green;
+  }
+}
+
+@layer utilities {
+  .text-gradient-green {
+    background: linear-gradient(135deg, #4ade80, #22c55e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
